@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical Latin - Department of Latin Language</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #7d1935;
+            --secondary-color: #d4af37;
+            --bg-light: #faf8f3;
+            --text-dark: #2c2c2c;
+            --text-light: #666;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --shadow-hover: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Subject Header */
+        .subject-header {
+            background: linear-gradient(135deg, var(--primary-color), #9b1f42);
+            color: var(--white);
+            padding: 8rem 2rem 4rem;
+            margin-top: 70px;
+            text-align: center;
+        }
+
+        .subject-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        /* Subject Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .info-card ul {
+            list-style: none;
+            color: var(--text-light);
+        }
+
+        .info-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+        }
+
+        /* Notes Section */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .note-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .pdf-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .note-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .note-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-note {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        .btn-view {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-view:hover {
+            background: #9b1f42;
+            transform: translateX(3px);
+        }
+
+        .btn-download {
+            background: var(--secondary-color);
+            color: var(--text-dark);
+        }
+
+        .btn-download:hover {
+            background: #f0c140;
+            transform: translateX(3px);
+        }
+
+        /* Quiz Section */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 2rem auto;
+        }
+
+        .previous-score {
+            background: linear-gradient(135deg, var(--primary-color), #9b1f42);
+            color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.2rem;
+        }
+
+        .previous-score strong {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        .question {
+            margin-bottom: 2.5rem;
+            padding: 2rem;
+            background: var(--bg-light);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .question h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--white);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .option:hover {
+            background: var(--bg-light);
+            border-color: var(--secondary-color);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 1rem;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 2rem auto;
+        }
+
+        .submit-btn:hover {
+            background: #9b1f42;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(125, 25, 53, 0.3);
+        }
+
+        .result {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result.pass {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: var(--white);
+        }
+
+        .result.fail {
+            background: linear-gradient(135deg, #dc3545, #fd7e14);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), #5d0f23);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .subject-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .quiz-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Department of Latin Language</a>
+            <ul class="nav-menu">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#subjects" class="nav-link">Subjects</a></li>
+                <li><a href="index.html#about" class="nav-link">About Us</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Subject Header -->
+    <div class="subject-header">
+        <h1>Classical Latin</h1>
+        <p>Master the foundations of Latin grammar, syntax, and vocabulary while exploring the language that shaped Western civilization.</p>
+    </div>
+
+    <!-- Subject Information -->
+    <section>
+        <h2 class="section-title">Subject Overview</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-book-reader info-icon"></i>
+                <h3>Course Overview</h3>
+                <ul>
+                    <li>Comprehensive Latin grammar instruction</li>
+                    <li>Vocabulary building and word formation</li>
+                    <li>Reading and translation techniques</li>
+                    <li>Understanding Latin syntax and structure</li>
+                    <li>Introduction to Roman culture and history</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-graduation-cap info-icon"></i>
+                <h3>What You'll Learn</h3>
+                <ul>
+                    <li>Master Latin declensions and conjugations</li>
+                    <li>Translate classical texts accurately</li>
+                    <li>Understand etymology and word roots</li>
+                    <li>Analyze sentence structure and syntax</li>
+                    <li>Develop critical reading skills</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-star info-icon"></i>
+                <h3>Why It Matters</h3>
+                <ul>
+                    <li>Foundation for Romance languages</li>
+                    <li>Enhanced English vocabulary understanding</li>
+                    <li>Access to classical texts and primary sources</li>
+                    <li>Improved analytical and logical thinking</li>
+                    <li>Gateway to law, medicine, and sciences</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section>
+        <h2 class="section-title">Study Notes</h2>
+        <div class="notes-grid">
+            <div class="note-card">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>Latin Grammar Basics</h3>
+                <p>Comprehensive guide to Latin grammar fundamentals, declensions, and basic sentence structure.</p>
+                <div class="note-buttons">
+                    <a href="#" class="btn-note btn-view">View PDF</a>
+                    <a href="#" class="btn-note btn-download">Download</a>
+                </div>
+            </div>
+            <div class="note-card">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>Latin Vocabulary Guide</h3>
+                <p>Essential Latin vocabulary organized by themes and frequency of use in classical texts.</p>
+                <div class="note-buttons">
+                    <a href="#" class="btn-note btn-view">View PDF</a>
+                    <a href="#" class="btn-note btn-download">Download</a>
+                </div>
+            </div>
+            <div class="note-card">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>Classical Texts Analysis</h3>
+                <p>Detailed analysis and translation guides for selected passages from Caesar and Cicero.</p>
+                <div class="note-buttons">
+                    <a href="#" class="btn-note btn-view">View PDF</a>
+                    <a href="#" class="btn-note btn-download">Download</a>
+                </div>
+            </div>
+            <div class="note-card">
+                <i class="fas fa-file-pdf pdf-icon"></i>
+                <h3>Verb Conjugation Tables</h3>
+                <p>Complete reference for all Latin verb conjugations with examples and practice exercises.</p>
+                <div class="note-buttons">
+                    <a href="#" class="btn-note btn-view">View PDF</a>
+                    <a href="#" class="btn-note btn-download">Download</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section>
+        <h2 class="section-title">Knowledge Assessment</h2>
+        <div class="quiz-container">
+            <div id="previousScore" class="previous-score" style="display: none;">
+                Your Previous Score: <strong id="scoreDisplay">0</strong> points
+                <br><small>Last attempted: <span id="dateDisplay"></span></small>
+            </div>
+
+            <form id="quizForm">
+                <div class="question">
+                    <h3>1. What does "Carpe Diem" mean?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a">
+                            Fish of the Day
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            Seize the Day
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            Day of Celebration
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="d">
+                            Daily Routine
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>2. Which case is used for the direct object in Latin?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="a">
+                            Nominative
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="b">
+                            Genitive
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="c">
+                            Accusative
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="d">
+                            Ablative
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>3. What is the Latin word for "love"?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="a">
+                            Pax
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="b">
+                            Amor
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="c">
+                            Vita
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="d">
+                            Lux
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>4. How many declensions are there in Classical Latin?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="a">
+                            Three
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="b">
+                            Four
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="c">
+                            Five
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="d">
+                            Six
+                        </label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h3>5. What does "et tu, Brute?" translate to?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="a">
+                            And you, Brutus?
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="b">
+                            Or you, Brutus?
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="c">
+                            Even you, Brutus?
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="d">
+                            But you, Brutus?
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Test</button>
+            </form>
+
+            <div id="result" class="result">
+                <h2>Your Score: <span id="finalScore">0</span>/50</h2>
+                <p id="resultMessage"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Department of Latin Language</h3>
+                <p>Classical University</p>
+                <p>Excellence in Classical Education</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#subjects">Subjects</a>
+                <a href="index.html#about">About Us</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p><i class="fas fa-envelope"></i> latin.dept@university.edu</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Classical Way, Academic City, AC 12345</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Department of Latin Language | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Answer key
+        const answers = {
+            q1: 'b',
+            q2: 'c',
+            q3: 'b',
+            q4: 'c',
+            q5: 'a'
+        };
+
+        // Load previous score on page load
+        window.addEventListener('load', () => {
+            const savedData = localStorage.getItem('classicalLatinScore');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                document.getElementById('previousScore').style.display = 'block';
+                document.getElementById('scoreDisplay').textContent = data.score;
+                document.getElementById('dateDisplay').textContent = data.date;
+            }
+        });
+
+        // Quiz submission
+        document.getElementById('quizForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let score = 0;
+            const form = e.target;
+            
+            // Check answers
+            for (let question in answers) {
+                const selected = form.querySelector(`input[name="${question}"]:checked`);
+                if (selected && selected.value === answers[question]) {
+                    score += 10;
+                }
+            }
+
+            // Display result
+            const resultDiv = document.getElementById('result');
+            const finalScoreSpan = document.getElementById('finalScore');
+            const resultMessage = document.getElementById('resultMessage');
+            
+            finalScoreSpan.textContent = score;
+            
+            if (score >= 40) {
+                resultDiv.className = 'result pass show';
+                resultMessage.textContent = 'Excellent work! You have a strong understanding of Classical Latin.';
+            } else if (score >= 30) {
+                resultDiv.className = 'result pass show';
+                resultMessage.textContent = 'Good job! Keep studying to improve your Latin knowledge.';
+            } else {
+                resultDiv.className = 'result fail show';
+                resultMessage.textContent = 'Keep practicing! Review the study notes and try again.';
+            }
+
+            // Save to localStorage
+            const currentDate = new Date().toLocaleDateString();
+            const scoreData = {
+                score: score,
+                subject: 'Classical Latin',
+                date: currentDate
+            };
+            localStorage.setItem('classicalLatinScore', JSON.stringify(scoreData));
+
+            // Update previous score display
+            document.getElementById('previousScore').style.display = 'block';
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('dateDisplay').textContent = currentDate;
+
+            // Scroll to result
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+    </script>
+</body>
+</html>
